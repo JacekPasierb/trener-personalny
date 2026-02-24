@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing page — Trener Personalny
 
-## Getting Started
+Premium landing page dla trenera personalnego (koncepcja „Luxury Performance Studio”): Next.js 14+, TypeScript, CSS Modules, Framer Motion, dark/light mode.
 
-First, run the development server:
+## Wymagania
+
+- Node.js 18+
+- npm lub yarn
+
+## Jak odpalić
 
 ```bash
+# Z katalogu my-app
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Aplikacja będzie dostępna pod **http://localhost:3000**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Jak zbudować
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+Produkcja: `npm run build` → `npm start` (port 3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Jak sprawdzić Lighthouse
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Zbuduj wersję produkcyjną i uruchom serwer:
+   ```bash
+   npm run build
+   npm start
+   ```
+2. Otwórz Chrome → DevTools (F12) → zakładka **Lighthouse**.
+3. Wybierz kategorie: **Performance**, **Accessibility**, **Best Practices**, **SEO**.
+4. Device: **Mobile** (zalecane) lub Desktop.
+5. Kliknij **Analyze page load**.
+6. Cel: **95+** w każdej kategorii.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Dodatkowo możesz:
+- Użyć trybu **Incognito** (bez rozszerzeń).
+- Sprawdzić stronę na **https** (np. deploy na Vercel) — HTTP/2 i brak mixed content pomagają.
 
-## Deploy on Vercel
+## Struktura projektu
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  layout.tsx          # Root layout, fonty, metadata, ThemeProvider
+  page.tsx            # Strona główna — kompozycja sekcji
+  globals.css         # Tokeny (light/dark), grain, base
+  api/contact/        # POST /api/contact — loguje payload, zwraca 200
+components/
+  ui/                 # Button, Section, Container, Card, Badge, Accordion, TestimonialCard, PricingCard
+  sections/           # Navbar, Hero, SocialProof, Oferta, Metamorfozy, Process, Opinie, FAQ, Kontakt, Footer
+lib/
+  content.ts          # Wszystkie teksty i dane sekcji (mapowanie)
+  theme.tsx           # ThemeProvider (dark/light), useTheme
+  contactSchema.ts    # Zod schema + typ dla formularza
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Funkcjonalności
+
+- **Smooth scroll** do sekcji (linki #oferta, #kontakt itd.).
+- **Animacje** Framer Motion z szacunkiem do `prefers-reduced-motion`.
+- **Formularz kontaktowy**: react-hook-form + zod, walidacja, POST do `/api/contact` (logowanie payloadu, brak zewnętrznych usług).
+- **Dark / light mode**: toggle w navbarze, zapis w `localStorage`, skrypt w `<head>` ogranicza migotanie.
+- **SEO**: metadata, OpenGraph, Twitter Cards, semantic HTML, alt na obrazkach.
+- **A11y**: aria, focus states, kontrast, nawigacja klawiaturą.
+
+## Placeholdery
+
+- Hero: obrazek z `/public/delfin.png` (można podmienić na zdjęcie trenera / graf).
+- Social proof: „Partner 1/2/3” — miejsce na logotypy.
+- Metamorfozy: szare bloki „Przed / Po” — miejsce na zdjęcia.
+- Mapa w Kontakt: blok „Mapa (placeholder)” — można wstawić iframe (Google Maps) lub komponent mapy.
+
+## Favicon
+
+Domyślny favicon Next.js. Aby dodać własny: umieść plik `favicon.ico` w `app/` lub skonfiguruj `metadata.icons` w `app/layout.tsx`.

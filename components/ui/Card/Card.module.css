@@ -1,0 +1,13 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .card,
+:root:not([data-theme="light"]) .card {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
